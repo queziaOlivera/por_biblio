@@ -1,9 +1,5 @@
-
 <?php
-require_once "verificar_sessao.php";
-session_start();
-
-require_once "../conexao.php";
+require_once "conexao.php";
 
 $idcategoria = $_POST['idcategoria'];
 $nome = $_POST['nome'];
@@ -21,4 +17,3 @@ mysqli_stmt_execute($comando);
 
 header("Location: listar_categorias.php");
 exit;
-?>

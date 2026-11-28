@@ -1,7 +1,5 @@
 
 <?php
-require_once "verificar_sessao.php";
-
 require_once "conexao.php";
 
 $idcategoria = $_GET['idcategoria'];

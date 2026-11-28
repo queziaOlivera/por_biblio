@@ -1,9 +1,8 @@
 
 <?php
-require_once "verificar_sessao.php";
 session_start();
 
-require_once "../conexao.php";
+require_once "conexao.php";
 
 $idlivro = $_POST['idlivro'];
 $titulo = $_POST['titulo'];

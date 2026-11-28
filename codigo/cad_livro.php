@@ -1,3 +1,15 @@
+
+<?php
+require_once "conexao.php";
+
+$sql = "SELECT * FROM tb_categoria";
+
+$comando = mysqli_prepare($conexao, $sql);
+mysqli_stmt_execute($comando);
+
+$resultado = mysqli_stmt_get_result($comando);
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -36,6 +48,7 @@
 
     Categoria: <br>
     <select name="idcategoria" required>
+
         <option value="">Selecione uma categoria</option>
 
         <?php
@@ -47,13 +60,14 @@
         ?>
 
     </select>
+
     <br><br>
 
     Capa do livro: <br>
     <input type="file" name="foto" accept="image/*">
     <br><br>
 
-    Disponível: 
+    Disponível:
     <input type="checkbox" name="disponivel" value="1" checked>
     <br><br>
 
