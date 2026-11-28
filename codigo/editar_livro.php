@@ -1,8 +1,5 @@
-
 <?php
 require_once "verificar_sessao.php";
-session_start();
-
 require_once "../conexao.php";
 
 $idlivro = $_GET['idlivro'];
@@ -15,6 +12,10 @@ mysqli_stmt_execute($comando);
 
 $resultado = mysqli_stmt_get_result($comando);
 $livro = mysqli_fetch_assoc($resultado);
+
+if (!$livro) {
+    die("Livro não encontrado.");
+}
 ?>
 
 <!DOCTYPE html>
@@ -65,7 +66,6 @@ $livro = mysqli_fetch_assoc($resultado);
         Disponível:
         <input type="checkbox" name="disponivel" value="1"
         <?php if ($livro['disponivel'] == 1) echo "checked"; ?>>
-
         <br><br>
 
         <input type="submit" value="Salvar alterações">

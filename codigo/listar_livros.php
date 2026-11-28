@@ -1,8 +1,6 @@
 
 <?php
 require_once "verificar_sessao.php";
-session_start();
-
 require_once "../conexao.php";
 
 $texto = $_GET['texto'] ?? '';
@@ -24,13 +22,32 @@ $resultado = mysqli_stmt_get_result($comando);
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Livros</title>
+
+    <style>
+        div {
+            border-style: solid;
+            padding: 10px;
+        }
+
+        .livros {
+            border-color: blue;
+        }
+
+        .livro {
+            border-color: black;
+            margin: 10px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h2>Livros Cadastrados</h2>
+    <h2>Lista de livros</h2>
 
     <form method="GET">
 
@@ -47,50 +64,63 @@ $resultado = mysqli_stmt_get_result($comando);
 
     <a href="cadastrar_livro.php">Cadastrar novo livro</a>
 
-    <hr>
+    <br><br>
 
-    <?php
+    <div class="livros">
 
-    if (mysqli_num_rows($resultado) > 0) {
+        <?php
 
-        while ($livro = mysqli_fetch_assoc($resultado)) {
+        if (mysqli_num_rows($resultado) == 0) {
 
-            echo "Título: " . $livro['titulo'] . "<br>";
+            echo "Nenhum livro encontrado.";
 
-            echo "Autor: " . $livro['autor'] . "<br>";
+        } else {
 
-            echo "Editora: " . $livro['editor'] . "<br>";
+            while ($livro = mysqli_fetch_array($resultado)) {
 
-            echo "Ano: " . $livro['ano'] . "<br>";
+                $idlivro = $livro['idlivro'];
+                $titulo = $livro['titulo'];
+                $autor = $livro['autor'];
+                $editor = $livro['editor'];
+                $ano = $livro['ano'];
+                $quantidade = $livro['quantidade'];
+                $disponivel = $livro['disponivel'];
+                $foto = $livro['foto'];
 
-            echo "Quantidade: " . $livro['quantidade'] . "<br>";
+                echo "<div class='livro'>";
 
-            if ($livro['disponivel'] == 1) {
-                echo "Disponível<br>";
-            } else {
-                echo "Indisponível<br>";
+                echo "Título: " . $titulo . "<br>";
+                echo "Autor: " . $autor . "<br>";
+                echo "Editora: " . $editor . "<br>";
+                echo "Ano: " . $ano . "<br>";
+                echo "Quantidade: " . $quantidade . "<br>";
+
+                if ($disponivel == 1) {
+                    echo "Disponível<br>";
+                } else {
+                    echo "Indisponível<br>";
+                }
+
+                if (!empty($foto)) {
+                    echo "<img src='uploads/$foto' width='100'><br>";
+                }
+
+                echo "<br>";
+
+                echo "<a href='editar_livro.php?idlivro=$idlivro'>Editar</a>";
+
+                echo " | ";
+
+                echo "<a href='excluir_livro.php?idlivro=$idlivro'
+                onclick=\"return confirm('Deseja excluir este livro?')\">Excluir</a>";
+
+                echo "</div>";
             }
-
-            if (!empty($livro['foto'])) {
-                echo "<img src='uploads/" . $livro['foto'] . "' width='100'><br>";
-            }
-
-            echo "<a href='editar_livro.php?idlivro=" . $livro['idlivro'] . "'>Editar</a>";
-
-            echo " | ";
-
-            echo "<a href='excluir_livro.php?idlivro=" . $livro['idlivro'] . "' onclick=\"return confirm('Deseja excluir este livro?')\">Excluir</a>";
-
-            echo "<hr>";
         }
 
-    } else {
+        ?>
 
-        echo "Nenhum livro encontrado.";
-
-    }
-
-    ?>
+    </div>
 
 </body>
 </html>
